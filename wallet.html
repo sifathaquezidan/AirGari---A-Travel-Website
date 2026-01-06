@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Make Cash Your Balance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playball&display=swap" rel="stylesheet">
+
+
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fffbe9;
+            margin: 0;
+        }
+
+
+        .dashboard-nav {
+            display: flex;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 18px 40px;
+            justify-content: space-between;
+            background-color: #fffbe9;
+        }
+
+
+        .nav-left {
+            justify-self: start;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2f4b7c;
+            margin: 0;
+        }
+
+
+        .nav-center {
+            justify-self: center;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #6b6b6b;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .nav-menu a:hover {
+            color: #2f4b7c;
+        }
+
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            transform: translateX(-50%);
+            background-color: #f5a351;
+            border-radius: 12px;
+            display: none;
+            min-width: 290px;
+            padding: 8px 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            text-align: left;
+        }
+
+        .dropdown-menu-custom a {
+            display: block;
+            padding: 10px 16px;
+            color: #ffffff;
+            font-size: 14px;
+            text-decoration: none;
+
+        }
+
+        .dropdown-menu-custom a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .dropdown:hover .dropdown-menu-custom {
+            display: block;
+        }
+
+
+        .nav-right {
+            justify-self: end;
+            display: flex;
+            gap: 18px;
+        }
+
+        .nav-right img {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+
+        .dashboard-welcome {
+            padding: 35px 40px;
+        }
+
+        .dashboard-welcome h1 {
+            font-family: 'poppins', sans-serif;
+            font-size: 42px;
+            font-weight: 600;
+            color: #faca0d;
+            margin-bottom: 6px;
+            margin-top: 50px;
+        }
+
+        .dashboard-welcome p {
+            font-size: 16px;
+        }
+
+        .dashboard-welcome strong {
+            color: #2f4b7c;
+        }
+
+        .top-icons {
+            position: relative;
+            display: inline-block;
+        }
+
+        .icon {
+            width: 22px;
+            cursor: pointer;
+        }
+
+
+        .balance-dropdown {
+            position: absolute;
+            top: 38px;
+            right: -60px;
+            width: 200px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1000;
+            font-family: 'Poppins', sans-serif;
+        }
+
+
+        .balance-label {
+            background: #fde7b2;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+
+        .balance-amount {
+            background: #f4a64d;
+            color: white;
+            text-align: center;
+            padding: 16px 0;
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+
+        .notify-dropdown {
+            position: absolute;
+            top: 36px;
+            right: -80px;
+            background: #fde7b2;
+            color: #333;
+            padding: 10px 18px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            display: none;
+            z-index: 1000;
+        }
+
+
+        .chat-wrapper {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 360px;
+            height: 520px;
+            z-index: 9999;
+            font-family: Poppins, sans-serif;
+        }
+
+
+        .chat-list {
+            background: #F7941D;
+            color: #ffffff;
+            height: 100%;
+            border-radius: 12px;
+            display: none;
+            flex-direction: column;
+        }
+
+        .chat-users {
+            overflow-y: auto;
+        }
+
+        .chat-user {
+            display: flex;
+            gap: 10px;
+            padding: 12px;
+            cursor: pointer;
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .chat-user:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+
+
+        .chat-user .avatar,
+        .chat-msg .avatar {
+            background: #ff8827;
+        }
+
+
+        .chat-user .name {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+
+        .chat-user .last-msg {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+        }
+
+
+        .chat-panel {
+            background: #F7941D;
+            height: 100%;
+            border-radius: 12px;
+            display: none;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 12px;
+            background: #F58220;
+            color: #ffffff;
+            border-bottom: none;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .chat-header button {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #ffffff;
+            font-size: 16px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .chat-header button:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+
+        .chat-body {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+        }
+
+        .chat-msg {
+            margin-bottom: 10px;
+            display: flex;
+        }
+
+
+
+        .chat-msg.sent {
+            justify-content: flex-end;
+        }
+
+        .bubble {
+            background: transparent;
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 14px;
+            max-width: 75%;
+        }
+
+        .chat-msg.sent .bubble {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        .meta {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 11px;
+            text-align: right;
+        }
+
+        .chat-input {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: #F58220;
+            border-top: none;
+        }
+
+        .chat-input input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 8px;
+            background: transparent;
+            color: #ffffff;
+        }
+
+
+        .chat-input input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .chat-input .icon,
+        .chat-header button {
+            color: #ffffff;
+        }
+
+        .typing {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .wallet-action-card {
+            max-width: 620px;
+        }
+
+
+        .wallet-action-card .order-title h2 {
+            font-size: 22px;
+        }
+
+        .wallet-action-card .order-title p {
+            font-size: 13px;
+            color: #777;
+        }
+
+
+        .wallet-action-card .order-row {
+            grid-template-columns: 240px 1fr;
+        }
+
+
+        .wallet-action-card input {
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid #cfcfcf;
+            padding: 0 14px;
+            font-size: 14px;
+            background: #fff;
+        }
+
+
+        .wallet-action-card .order-button {
+            display: flex;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        .wallet-action-card .order-button button {
+            width: 100%;
+            max-width: 200px;
+            height: 48px;
+            border-radius: 30px;
+            border: none;
+            background: #f4a64d;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .wallet-action-card .order-button button:hover {
+            background: #e5953e;
+        }
+
+
+        @media (max-width: 768px) {
+
+            .wallet-action-card {
+                margin: 30px 14px;
+                padding: 24px 18px;
+            }
+
+            .wallet-action-card .order-row {
+                grid-template-columns: 1fr;
+            }
+
+            .wallet-action-card .order-button button {
+                max-width: 100%;
+            }
+        }
+
+        .order-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+
+        .order-row {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            align-items: center;
+            gap: 16px;
+        }
+
+
+        .order-row label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #2f4b7c;
+        }
+
+
+        .order-row input {
+            height: 40px;
+            padding: 0 14px;
+            border-radius: 12px;
+            border: 1px solid #cfcfcf;
+            font-size: 14px;
+            background: #ffffff;
+        }
+
+        .order-row input:focus {
+            outline: none;
+            border-color: #f4a64d;
+        }
+
+
+        .order-button {
+            display: flex;
+            justify-content: center;
+            margin-top: 26px;
+        }
+
+
+        .order-button button {
+            width: 220px;
+            height: 48px;
+            border-radius: 30px;
+            border: none;
+            background: #f4a64d;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .order-button button:hover {
+            background: #e5953e;
+        }
+
+
+        @media (max-width: 768px) {
+
+            .order-row {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+
+            .order-row label {
+                font-size: 13px;
+            }
+
+            .order-row input {
+                height: 42px;
+            }
+
+            .order-button button {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+
+
+        .order-page {
+            min-height: calc(100vh - 160px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+
+        .order-card {
+            width: 100%;
+            max-width: 720px;
+            background: #fffdf2;
+            border-radius: 22px;
+            padding: 40px 34px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+
+        @media (max-width: 768px) {
+            .order-page {
+                padding: 20px 14px;
+                align-items: flex-start;
+            }
+
+            .order-card {
+                padding: 26px 20px;
+            }
+        }
+
+
+
+
+
+        .footer {
+            background: #5b5b5b;
+            padding: 60px 20px;
+            color: #d1d1d1;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffb347;
+            margin-bottom: 10px;
+            margin-left: -100px;
+        }
+
+        .footer-tagline {
+            color: #ffb347;
+            font-size: 16px;
+            margin-left: -100px;
+        }
+
+        .footer-col h4 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .footer-col ul li a {
+            color: #cfcfcf;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: #ffb347;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: #F7941D;
+            color: #2f4b7c;
+            padding: 15px;
+            position: absolute;
+            top: 70px;
+            width: 100%;
+            left: 0;
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-item {
+            margin-bottom: 12px;
+        }
+
+        .mobile-item span {
+            font-weight: 400;
+            cursor: pointer;
+            display: block;
+        }
+
+        .mobile-sub {
+            display: none;
+            padding-left: 15px;
+        }
+
+        .mobile-sub a {
+            display: block;
+            padding: 6px 0;
+            color: #f3f3f3;
+            text-decoration: none;
+        }
+
+        .mobile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 1px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .close-mobile {
+            background: #cecece7b;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            color: #ffffff;
+            cursor: pointer;
+            z-index: 10000;
+        }
+
+
+
+
+
+        @media (max-width: 768px) {
+
+
+            .nav-center {
+                display: none;
+            }
+
+
+            .hamburger {
+                display: block;
+                font-size: 18px;
+                cursor: pointer;
+            }
+
+
+            .nav-right {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+
+            .logo {
+                font-size: 20px;
+            }
+
+
+            .nav-right img {
+                width: 15px;
+                height: 15px;
+            }
+
+
+            .balance-dropdown {
+                right: -10px;
+                width: 140px;
+                height: auto;
+                font-size: 14px;
+            }
+
+            .notify-dropdown {
+                right: -48px;
+                width: 140px;
+                height: auto;
+                font-size: 10px;
+            }
+
+            .balance-label,
+            .balance-amount {
+                font-size: 10px;
+                padding: 6px 0;
+            }
+
+            .footer-container {
+                display: flex;
+                flex-direction: column;
+                padding: 16px 20px;
+                gap: 14px;
+            }
+
+            .footer-col:first-child {
+                width: 100%;
+                text-align: left;
+                margin-bottom: 10px;
+                margin-left: 100px;
+            }
+
+            .footer-logo {
+                font-size: 20px;
+                margin-bottom: 4px;
+            }
+
+            .footer-tagline {
+                font-size: 16px;
+                line-height: 1.3;
+            }
+
+            .footer-container>.footer-col:not(:first-child) {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                min-width: 0;
+            }
+
+            .footer-container {
+                flex-wrap: nowrap;
+            }
+
+            .footer-links-row {
+                display: flex;
+                gap: 12px;
+            }
+
+            .footer-col:nth-child(2),
+            .footer-col:nth-child(3),
+            .footer-col:nth-child(4) {
+                flex: 1;
+            }
+
+            .footer-col h4 {
+                font-size: 13px;
+                font-weight: 600;
+                margin-bottom: 20px;
+                text-align: left;
+
+            }
+
+            .footer-col ul li,
+            .footer-col ul li a {
+                font-size: 10px;
+                line-height: 1;
+                word-break: break-word;
+                text-align: left;
+
+            }
+
+
+        }
+
+
+        @media (max-width: 768px) {
+            .dashboard-nav {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                text-align: center;
+            }
+
+
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+        }
+
+
+        .dashboard-nav {
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-left,
+        .nav-right {
+            flex: 0 0 auto;
+        }
+
+        .nav-right {
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+
+        @media (max-width: 768px) {
+            .dropdown-menu-custom {
+                left: 50%;
+                transform: translateX(-50%);
+                min-width: 240px;
+                max-width: 92vw;
+            }
+        }
+
+        .mobile-menu {
+            max-height: calc(100vh - 70px);
+            overflow-y: auto;
+        }
+
+
+
+        @media (max-width: 768px) {
+            .chat-wrapper {
+                width: calc(100vw - 24px);
+                height: calc(100vh - 120px);
+                right: 12px;
+                top: 90px;
+                position: fixed;
+                z-index: 999999;
+                pointer-events: none;
+            }
+
+            #chatList,
+            #chatPanel {
+                pointer-events: auto;
+            }
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .mobile-menu {
+            position: absolute;
+            z-index: 99999;
+        }
+
+        .close-mobile {
+            position: relative;
+            z-index: 100000;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="dashboard-nav">
+
+
+        <div class="nav-left">
+            <div class="hamburger" onclick="toggleMobileMenu()">☰</div>
+            <h2 class="logo">AirGari</h2>
+        </div>
+
+
+       <div class="nav-center">
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Home</a></li>
+
+                <li class="dropdown">
+                    <a href="#">Search ▾</a>
+                    <div class="dropdown-menu-custom">
+                        <a href="findTraveler.html">Find Traveler</a>
+                        <a href="findUser.html">Find User</a>
+                    </div>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">Deals ▾</a>
+                    <div class="dropdown-menu-custom">
+                        <a href="travelhistory.html">Your Travel History</a>
+                        <a href="orderHistory.html">Your Order History</a>
+                        <a href="placeOrder.html">Order request</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Wallet ▾</a>
+                    <div class="dropdown-menu-custom">
+                        <a href="#">Present Balance Status</a>
+                        <a href="#">Upcoming Balance</a>
+                        <a href="addbalancetowallet.html">Add Balance to Wallet</a>
+                        <a href="walletHistory.html">Wallet History</a>
+                        <a href="#">Our Banking Info</a>
+                        <a href="wallet.html">Make Cash Your Balance</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Blog ▾</a>
+                    <div class="dropdown-menu-custom">
+                        <a href="post.html#add">Add a Post</a>
+                        <a href="post.html#my">My Posts</a>
+                        <a href="post.html#read">Read Posts</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+
+        <div class="nav-right">
+            <div class="top-icons">
+
+                <img src="transaction.png" id="transactionIcon" class="icon" alt="Transaction">
+
+
+                <div class="balance-dropdown" id="balanceDropdown">
+                    <div class="balance-label">Current balance</div>
+                    <div class="balance-amount">500 BDT</div>
+                </div>
+            </div>
+
+            <div class="top-icons">
+
+                <img src="notification.png" id="notifyIcon" class="icon" alt="Notifications">
+
+
+                <div class="notify-dropdown" id="notifyDropdown">
+                    See all notifications
+                </div>
+            </div>
+
+
+
+            <a href="#"><img src="chat.png" alt="Chat" id="chatIcon" onclick="openChatList()"></a>
+            <a href="profile.html"><img src="profile.png" alt="Profile"></a>
+        </div>
+
+    </nav>
+
+
+    <div class="mobile-menu" id="mobileMenu">
+
+        <div class="mobile-header">
+            <span>Menu</span>
+            <button type="button" class="close-mobile" onclick="closeMobileMenu(event)">✕</button>
+
+        </div>
+
+        <div class="mobile-item">
+            <span onclick="toggleSubMenu(this)">Search ▾</span>
+            <div class="mobile-sub">
+                <a href="findTraveler.html">Find Traveler</a>
+                <a href="findUser.html">Find User</a>
+            </div>
+        </div>
+
+        <div class="mobile-item">
+            <span onclick="toggleSubMenu(this)">Deals ▾</span>
+            <div class="mobile-sub">
+                <a href="travelhistory.html">Your Travel History</a>
+                <a href="orderHistory.html">Your Order History</a>
+                <a href="placeOrder.html">Order Request</a>
+            </div>
+        </div>
+
+        <div class="mobile-item">
+            <span onclick="toggleSubMenu(this)">Wallet ▾</span>
+            <div class="mobile-sub">
+                <a href="#">Present Balance</a>
+                <a href="#">Upcoming Balance</a>
+                <a href="addbalancetowallet.html">Add Balance</a>
+                <a href="walletHistory.html">Wallet History</a>
+            </div>
+        </div>
+
+        <div class="mobile-item">
+            <span onclick="toggleSubMenu(this)">Blog ▾</span>
+            <div class="mobile-sub">
+                <a href="post.html#add">Add Post</a>
+                <a href="post.html#my">My Posts</a>
+                <a href="post.html#read">Read Posts</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="order-page">
+        <div class="order-card wallet-action-card">
+
+            <div class="order-title">
+                <h2>Wallet Adjustment</h2>
+                <p>Demo Text from Admin</p>
+            </div>
+
+            <form class="order-form">
+
+                <div class="order-row">
+                    <label>Your Current Balance :</label>
+                    <input type="text" value="500 BDT" readonly>
+                </div>
+
+                <div class="order-row">
+                    <label>Write the Amount (-) :</label>
+                    <input type="number" placeholder="Enter amount">
+                </div>
+
+                <div class="order-row">
+                    <label>Remaining :</label>
+                    <input type="text" readonly>
+                </div>
+
+                <div class="order-row">
+                    <label>We will call you at :</label>
+                    <input type="text" placeholder="Number auto from his id" readonly>
+                </div>
+
+                <div class="order-button">
+                    <button type="submit">Submit</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <div class="chat-wrapper">
+
+
+        <div class="chat-list" id="chatList">
+            <div class="chat-header">
+                <span>Messages</span>
+                <button id="closeChatList">✕</button>
+            </div>
+
+            <div class="chat-users">
+                <div class="chat-user" onclick="openChat('Admin')">
+                    <img src="https://via.placeholder.com/40">
+                    <div>
+                        <strong>Admin</strong>
+                        <p>Hello, I am working</p>
+                    </div>
+                </div>
+
+                <div class="chat-user" onclick="openChat('Support')">
+                    <img src="https://via.placeholder.com/40">
+                    <div>
+                        <strong>Support</strong>
+                        <p>Your request received</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="chat-panel" id="chatPanel">
+            <div class="chat-header">
+                <span id="chatUserName">Admin</span>
+                <button onclick="backToList()">←</button>
+            </div>
+
+            <div class="chat-body">
+                <div class="chat-msg received">
+                    <div class="bubble">
+                        Hello, I am working
+                        <div class="meta">4:19 PM ✓✓</div>
+                    </div>
+                </div>
+
+                <div class="chat-msg sent">
+                    <div class="bubble">
+                        Okay
+                        <div class="meta">4:20 PM ✓</div>
+                    </div>
+                </div>
+
+                <div class="typing">Admin is typing...</div>
+            </div>
+
+            <div class="chat-input">
+                <span class="icon">😊</span>
+                <span class="icon">📎</span>
+                <input type="text" placeholder="Type a message..." />
+                <span class="icon send">➤</span>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+
+            <div class="footer-col">
+                <h2 class="footer-logo">AirGari</h2>
+                <p class="footer-tagline">Turn your travels into income</p>
+            </div>
+
+
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="#">How to use</a></li>
+                    <li><a href="#">Terms and conditions</a></li>
+                    <li><a href="#">Transaction Policy</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Admin</a></li>
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li>info@airgari.com</li>
+                    <li>+880 123 456 789</li>
+                    <li>Dhaka, Bangladesh</li>
+                </ul>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+    <script>
+        const icon = document.getElementById("transactionIcon");
+        const dropdown = document.getElementById("balanceDropdown");
+
+        icon.addEventListener("click", (e) => {
+            e.stopPropagation();
+            dropdown.style.display =
+                dropdown.style.display === "block" ? "none" : "block";
+        });
+
+        document.addEventListener("click", () => {
+            dropdown.style.display = "none";
+        });
+
+        const notifyIcon = document.getElementById("notifyIcon");
+        const notifyDropdown = document.getElementById("notifyDropdown");
+
+        notifyIcon.addEventListener("click", (e) => {
+            e.stopPropagation();
+            notifyDropdown.style.display =
+                notifyDropdown.style.display === "block" ? "none" : "block";
+        });
+
+        document.addEventListener("click", () => {
+            notifyDropdown.style.display = "none";
+        });
+
+
+
+        const chatList = document.getElementById("chatList");
+        const chatPanel = document.getElementById("chatPanel");
+        const chatUserName = document.getElementById("chatUserName");
+        const chatBody = document.querySelector(".chat-body");
+        const input = document.querySelector(".chat-input input");
+        const sendBtn = document.querySelector(".chat-input .send");
+
+
+        function openChatList() {
+            chatList.style.display = "flex";
+            chatPanel.style.display = "none";
+        }
+
+
+        function openChat(name) {
+            chatUserName.innerText = name;
+            chatList.style.display = "none";
+            chatPanel.style.display = "flex";
+        }
+
+
+        function backToList() {
+            chatPanel.style.display = "none";
+            chatList.style.display = "flex";
+        }
+
+
+        document.getElementById("closeChatList").onclick = () => {
+            chatList.style.display = "none";
+        };
+
+
+        sendBtn.onclick = sendMessage;
+        input.addEventListener("keypress", e => {
+            if (e.key === "Enter") sendMessage();
+        });
+
+        function sendMessage() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            const time = new Date().toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+
+            const msg = document.createElement("div");
+            msg.className = "chat-msg sent";
+            msg.innerHTML = `
+        <div class="bubble">
+            ${text}
+            <div class="meta">${time} ✓</div>
+        </div>
+    `;
+            chatBody.appendChild(msg);
+            input.value = "";
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+
+            setTimeout(() => {
+                msg.querySelector(".meta").innerText = `${time} ✓✓`;
+            }, 1000);
+
+            setTimeout(() => {
+                msg.querySelector(".meta").innerText = `${time} ✓✓✓`;
+                simulateReply();
+            }, 2000);
+        }
+
+
+        function simulateReply() {
+            const time = new Date().toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const reply = document.createElement("div");
+            reply.className = "chat-msg received";
+            reply.innerHTML = `
+        <div class="bubble">
+            Got it 👍
+            <div class="meta">${time}</div>
+        </div>
+    `;
+            chatBody.appendChild(reply);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById("mobileMenu").classList.toggle("active");
+        }
+
+        function toggleSubMenu(el) {
+            const sub = el.nextElementSibling;
+            sub.style.display = sub.style.display === "block" ? "none" : "block";
+        }
+
+
+        function closeMobileMenu(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            document.getElementById("mobileMenu").classList.remove("active");
+        }
+
+    </script>
+
+
+</body>
+
+</html>

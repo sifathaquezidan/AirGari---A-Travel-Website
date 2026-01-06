@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>AirGari</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFFBEA;
+        }
+
+
+        .nav-link-custom {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link-custom::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background-color: #2F4B7C;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link-custom:hover {
+            color: #2F4B7C;
+        }
+
+        .nav-link-custom:hover::after {
+            width: 100%;
+        }
+
+
+        .btn-primary-custom {
+            background-color: #2F4B7C;
+            color: white;
+            border-radius: 999px;
+            padding: 10px 24px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #23395d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(47, 75, 124, 0.25);
+        }
+
+
+        .btn-outline-custom {
+            border: 2px solid #2F4B7C;
+            color: #2F4B7C;
+            border-radius: 999px;
+            padding: 10px 24px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background-color: #2F4B7C;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(47, 75, 124, 0.25);
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(0, 0, 0, 0.35);
+            border-radius: 50%;
+            padding: 20px;
+        }
+
+        .carousel-indicators [data-bs-target] {
+            background-color: #2F4B7C;
+        }
+
+        .process-section {
+            padding: 100px 0;
+        }
+
+        .process-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .process-subtitle {
+            color: #777;
+            margin-bottom: 70px;
+        }
+
+        .process-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .process-img {
+            width: 170px;
+            height: auto;
+            margin-bottom: 25px;
+        }
+
+
+        .process-card.featured .process-img {
+            width: 200px;
+        }
+
+        .process-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .process-card p {
+            font-size: 14px;
+            max-width: 280px;
+            color: #666;
+        }
+
+
+
+        .about-section {
+            background-color: #fffbe9;
+            padding: 100px 0;
+        }
+
+        .about-image-box {
+            background-color: #eaf6fa;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 420px;
+            margin: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .about-image-box img {
+            width: 100%;
+            height: auto;
+        }
+
+        .about-title {
+            font-size: 43px;
+            font-weight: 700;
+            color: #7a4a2e;
+            margin-bottom: 10px;
+        }
+
+        .about-tagline {
+            font-size: 18px;
+            color: #f59e0b;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .about-text {
+            font-size: 16px;
+            color: #6b6b6b;
+            line-height: 1.7;
+            max-width: 480px;
+        }
+
+        .about-social {
+            margin-top: 30px;
+        }
+
+        .about-social p {
+            font-weight: 600;
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+
+        .about-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            margin-right: 10px;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .about-social a:nth-child(2) {
+            background: #1877f2;
+        }
+
+        .about-social a:nth-child(3) {
+            background: #e1306c;
+        }
+
+     
+        .about-social a:nth-child(4) {
+            background: #0077b5;
+        }
+
+    
+
+        .why-section {
+            padding: 80px 0;
+        }
+
+        .why-title {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 60px;
+        }
+
+        .why-cards {
+            gap: 40px;
+        }
+
+        .why-card {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .why-icon {
+            margin-top: 15px;
+            width: 60px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .why-card h5 {
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .why-card p {
+            font-size: 14px;
+            color: #666;
+            max-width: 220px;
+            margin: 0 auto;
+        }
+
+        .center-img {
+            display: block;
+            margin: 0 auto;
+        }
+
+        .contact-section {
+            background: linear-gradient(90deg, #ffe3b3, #ffb347);
+            padding: 80px 20px;
+        }
+
+        .contact-container {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .contact-text h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1.4;
+        }
+
+        .contact-form {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 8px;
+            border-radius: 999px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .contact-form textarea {
+            border-radius: 24px;
+            resize: none;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 14px;
+            background: #5a6ea5;
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background: #445a8f;
+        }
+
+        .error {
+            color: #b91c1c;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .footer {
+            background: #5b5b5b;
+            padding: 60px 20px;
+            color: #d1d1d1;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffb347;
+            margin-bottom: 10px;
+            margin-left: -100px;
+        }
+
+        .footer-tagline {
+            color: #ffb347;
+            font-size: 16px;
+            margin-left: -100px;
+        }
+
+        .footer-col h4 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .footer-col ul li a {
+            color: #cfcfcf;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: #ffb347;
+        }
+
+       
+        @media (max-width: 900px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+
+            .col-md-6,
+            img {
+                transform: none !important;
+            }
+
+            section {
+                padding-top: 50px !important;
+                padding-bottom: 50px !important;
+            }
+
+            
+            .container.py-5 {
+                padding-top: 40px !important;
+                padding-bottom: 40px !important;
+            }
+
+            .mt-7,
+            .mb-9,
+            .mb-200 {
+                margin: 0 !important;
+            }
+
+
+            .hero-image-mobile-hide {
+                display: none !important;
+            }
+
+            .process-title,
+            .about-title,
+            .why-title {
+                font-size: 1.8rem !important;
+            }
+
+            .process-subtitle,
+            .about-text {
+                font-size: 0.95rem;
+            }
+
+            .about-image-box-mobile-hide {
+                height: 300px;
+                display: flex;
+            }
+
+            .about-title {
+                text-align: center;
+                margin-top: 30px;
+            }
+
+            .about-tagline {
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            .about-content {
+                margin-top: -20px;
+
+                padding: 0 15px;
+            }
+
+            .about-social {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .about-social a {
+                width: 30px;
+                height: 30px;
+                font-size: 13px;
+                margin-right: 6px;
+                margin-top: 10px;
+                text-align: center;
+                justify-content: center;
+
+            }
+
+            .about-social p {
+                font-size: 14px;
+                margin-bottom: 5px;
+                text-align: center;
+
+            }
+
+            .why-cards {
+                display: flex;
+                flex-wrap: nowrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .why-card {
+                flex: 1;
+                max-width: 33%;
+                margin-top: 10px;
+            }
+
+            .why-icon {
+                width: 30px;
+            }
+
+            .why-card h5 {
+                font-size: 10px;
+            }
+
+            .why-card p {
+                font-size: 1px !important;
+            }
+
+
+            section.container.py-5.mb-200 .row {
+                flex-direction: row;
+                align-items: center;
+                text-align: left;
+            }
+
+            section.container.py-5.mb-200 .col-md-6 {
+                width: 50%;
+            }
+
+            section.container.py-5.mb-200 img {
+                max-width: 100% !important;
+                transform: none !important;
+                margin-bottom: -10px;
+            }
+
+            section.container.py-5.mb-200 h2 {
+                font-size: 1.1rem !important;
+            }
+
+            section.container.py-5.mb-200 p {
+                font-size: 7px !important;
+                line-height: 1.4;
+            }
+
+            section.container.py-5.mb-200 ul,
+            section.container.py-5.mb-200 li {
+                font-size: 5px !important;
+                line-height: 1.4;
+                margin-bottom: 9px;
+
+            }
+
+
+            .buyer-section.container.py-5 .row {
+                flex-direction: row !important;
+                align-items: center;
+                text-align: left;
+            }
+
+            .buyer-section.container.py-5 .col-md-6 {
+                width: 50%;
+            }
+
+            .buyer-section.container.py-5 img {
+                max-width: 100% !important;
+                margin-bottom: -10px;
+                transform: none !important;
+            }
+
+            .buyer-section.container.py-5 h2 {
+                font-size: 1.1rem !important;
+            }
+
+            .buyer-section.container.py-5 p {
+                font-size: 7px !important;
+                line-height: 1.4;
+            }
+
+            .buyer-section.container.py-5 ul,
+            .buyer-section.container.py-5 li {
+                font-size: 5px !important;
+                line-height: 1.4;
+                margin-bottom: 9px;
+            }
+
+            .contact-container {
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+            .contact-form {
+                max-width: 100%;
+            }
+
+            .contact-form input,
+            .contact-form textarea {
+                font-size: 10px;
+                padding: 10px 10px;
+            }
+
+            .contact-form textarea {
+                min-height: 70px;
+            }
+
+            .contact-form button {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+
+            .contact-text h2 {
+                font-size: 10px;
+                line-height: 1.4;
+                margin-bottom: 16px;
+            }
+
+            
+            .footer-container {
+                display: flex;
+                flex-direction: column;
+                padding: 16px 20px;
+                gap: 14px;
+            }
+
+            
+            .footer-col:first-child {
+                width: 100%;
+                text-align: left;
+                margin-bottom: 10px;
+                margin-left: 100px;
+            }
+
+            .footer-logo {
+                font-size: 20px;
+                margin-bottom: 4px;
+            }
+
+            .footer-tagline {
+                font-size: 16px;
+                line-height: 1.3;
+            }
+
+          
+            .footer-container>.footer-col:not(:first-child) {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                min-width: 0;
+            }
+
+            
+            .footer-container {
+                flex-wrap: nowrap;
+            }
+
+            .footer-links-row {
+                display: flex;
+                gap: 12px;
+            }
+
+           
+            .footer-col:nth-child(2),
+            .footer-col:nth-child(3),
+            .footer-col:nth-child(4) {
+                flex: 1;
+            }
+
+          
+            .footer-col h4 {
+                font-size: 13px;
+                font-weight: 600;
+                margin-bottom: 20px;
+                text-align: left;
+
+            }
+
+            .footer-col ul li,
+            .footer-col ul li a {
+                font-size: 10px;
+                line-height: 1;
+                word-break: break-word;
+                text-align: left;
+
+            }
+        }
+
+
+        @media (max-width: 480px) {
+
+            h1 {
+                font-size: 2rem !important;
+            }
+
+            p {
+                font-size: 0.95rem !important;
+            }
+
+            .btn-primary-custom,
+            .btn-outline-custom {
+                font-size: 10px;
+                padding: 7px 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <nav class="container-fluid px-5 py-4 flex items-center justify-between">
+        <div class="text-3xl font-bold text-[#2F4B7C]">
+            AirGari
+        </div>
+
+        <div class="hidden md:flex gap-10 text-gray-600 font-medium">
+            <a href="#how-it-works" class="nav-link-custom">How It Works</a>
+            <a href="#about" class="nav-link-custom">About</a>
+            <a href="#contact" class="nav-link-custom">Contact Us</a>
+        </div>
+
+        <div class="flex gap-3">
+            <button class="btn-outline-custom" onclick="window.location.href='login.html'">Login</button>
+            <button class="btn-primary-custom" onclick="window.location.href='signup.html'">Sign Up</button>
+        </div>
+    </nav>
+
+
+    <section class="container py-5 hero-section">
+        <div class="row align-items-center">
+
+
+            <div class="col-md-6 pl-10">
+                <h1 class="fw-bold text-8xl leading-tight">
+                    Welcome To<br>
+                    <span class="text-[#2F4B7C]">AirGari</span>
+                </h1>
+
+                <p class="text-orange-500 italic text-3xl mt-4">
+                    Earn money by travelling
+                </p>
+
+                <p class="text-gray-600 mt-7 text-2xl max-w-2xl">
+                    Air Gari is a web-based platform that connects air passengers traveling abroad
+                    with people who need products from other countries.
+                    Turn your empty luggage space into income!
+                </p>
+
+                <div class="flex gap-4 mt-5">
+                    <button class="btn-primary-custom" onclick="window.location.href='login.html'">
+                        Start Earning Now
+                    </button>
+                    <button class="btn-outline-custom" onclick="window.location.href='#how-it-works'">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 text-center hero-image-mobile-hide">
+
+                <img src="hero.svg" alt="Hero Image" class="img-fluid max-w-full mx-auto"
+                    style="transform: translateX(-220px) translateY(70px) scale(1.3);">
+            </div>
+
+        </div>
+    </section>
+
+    <section class="container my-5">
+        <div id="airgariCarousel" class="carousel slide" data-bs-ride="carousel">
+
+         
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#airgariCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#airgariCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#airgariCarousel" data-bs-slide-to="2"></button>
+                <button type="button" data-bs-target="#airgariCarousel" data-bs-slide-to="3"></button>
+            </div>
+
+           
+            <div class="carousel-inner rounded-xl overflow-hidden">
+
+                <div class="carousel-item active">
+                    <img src="slide1.gif" class="d-block w-100" alt="Slide 1">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="slide2.gif" class="d-block w-100" alt="Slide 2">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="slide3.gif" class="d-block w-100" alt="Slide 3">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="slide4.gif" class="d-block w-100" alt="Slide 4">
+                </div>
+
+            </div>
+
+           
+            <button class="carousel-control-prev" type="button" data-bs-target="#airgariCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#airgariCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+
+        </div>
+    </section>
+
+    <section class="process-section" id="how-it-works">
+        <div class="container text-center">
+            <h2 class="process-title">Learn More About Process</h2>
+            <p class="process-subtitle">
+                Start earning through airgari in just three simple steps
+            </p>
+
+            <div class="row process-steps">
+               
+                <div class="col-md-4 process-card">
+                    <img src="register.svg" alt="Register your trip" class="process-img">
+                    <h4>Register your trip</h4>
+                    <p>Add your travel details — destination, dates, and luggage space.</p>
+                </div>
+
+                
+                <div class="col-md-4 process-card">
+                    <img src="chat.svg" alt="Connect & Chat" class="process-img large">
+                    <h4>Connect & Chat</h4>
+                    <p>Buyers contact you, and you chat securely inside the platform.</p>
+                </div>
+
+              
+                <div class="col-md-4 process-card">
+                    <img src="earn.svg" alt="Deliver & Earn" class="process-img">
+                    <h4>Deliver & Earn</h4>
+                    <p>Carry and deliver safely — get paid instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+
+                
+                <div class="col-md-6 text-center">
+                    <div class="about-image-box about-image-box-mobile-hide">
+                        <img src="about.png" alt="About Airgari">
+                    </div>
+                </div>
+
+               
+                <div class="col-md-6">
+                    <h2 class="about-title">About Airgari</h2>
+                    <p class="about-tagline">Turning travel into opportunity.</p>
+
+                    <p class="about-text">
+                        Air Gari connects travelers with buyers across countries.
+                        Travelers can earn money by using their extra luggage space
+                        to deliver small items safely. Register your trip, chat
+                        securely, and deliver products when you travel — it's simple,
+                        safe, and rewarding.
+                    </p>
+
+                    <div class="about-social">
+                        <p>FOLLOW US</p>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="why-section">
+        <div class="container text-center">
+            <h2 class="why-title">Why choose AirGari</h2>
+
+            <div class="row justify-content-center why-cards">
+
+                <div class="col-md-3 why-card">
+                    <img src="secure.png" alt="Secure Chat" class="why-icon center-img">
+                    <h5>Secure Chat</h5>
+                    <p>Built in message for safe communication</p>
+                </div>
+
+                <div class="col-md-3 why-card">
+                    <img src="income.png" alt="Extra Income" class="why-icon center-img">
+                    <h5>Extra Income</h5>
+                    <p>Turn empty space into cash</p>
+                </div>
+
+                <div class="col-md-3 why-card">
+                    <img src="verified.png" alt="Safe & Verified"
+                        class="why-icon center-img">
+                    <h5>Safe & Verified</h5>
+                    <p>All users are verified for security</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5 mb-200">
+        <div class="row align-items-center">
+
+           
+            <div class="col-md-6 text-center mb-4 mb-md-0 ps-md-(-10)">
+                <img src="traveler.svg" alt="For Travelers" class="img-fluid"
+                    style="max-width: 420px; transform: translateX(80px);">
+            </div>
+
+         
+            <div class="col-md-6 pe-md-5" style="transform: translateX(-70px);">
+                <h2 class="fw-bold text-6xl mb-8  text-[#7A4A2E]">
+                    For Travelers
+                </h2>
+
+                <p class="text-orange-600 text-2xl mb-4 md-8">
+                    Going abroad? Don't let your luggage space go to waste!
+                    Register your trip details and connect with people who need
+                    products from your destination country.
+                </p>
+
+                <ul class="text-orange-600 text-2xl mb-9">
+                    <li>✓ Make money from empty luggage space</li>
+                    <li>✓ Cover your travel expenses</li>
+                    <li>✓ Help others get what they need</li>
+                </ul>
+
+                <button class="btn-primary-custom " onclick="window.location.href='signup.html'">
+                    Register as a traveler
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="container py-5 buyer-section">
+        <div class="row align-items-center flex-md-row-reverse">
+
+          
+            <div class="col-md-6 text-center mb-4 mb-md-0">
+                <img src="buyer.svg" alt="For Buyers" class="img-fluid"
+                    style="max-width: 620px;  transform: translateX(120px)">
+            </div>
+
+           
+            <div class="col-md-6" style="transform: translateX(130px);">
+                <h2 class="fw-bold text-6xl mb-8 text-[#7A4A2E]">
+                    For Buyers
+                </h2>
+
+                <p class="text-orange-600 text-2xl mb-4 ">
+                    Need products from abroad? Connect with travelers heading
+                    to your desired country and get authentic products delivered to you.
+                </p>
+
+                <ul class="text-orange-600 text-2xl mb-9">
+                    <li>✓ Get authentic international products</li>
+                    <li>✓ Cheaper than traditional shipping</li>
+                    <li>✓ Faster delivery times</li>
+                </ul>
+
+                <button class="btn-primary-custom" onclick="window.location.href='signup.html'">
+                    Find a traveler
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+
+            
+            <div class="contact-text">
+                <h2>
+                    Have questions? We'd love to hear from you.
+                    Send us a message and we'll respond as soon as possible.
+                </h2>
+            </div>
+
+          
+            <form class="contact-form" id="contactForm" novalidate>
+                <input type="text" id="name" placeholder="Name">
+                <small class="error" id="nameError"></small>
+
+                <input type="email" id="email" placeholder="Email">
+                <small class="error" id="emailError"></small>
+
+                <textarea id="message" rows="4" placeholder="Write a message"></textarea>
+                <small class="error" id="messageError"></small>
+
+                <button type="submit">Send</button>
+            </form>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+           
+            <div class="footer-col">
+                <h2 class="footer-logo">AirGari</h2>
+                <p class="footer-tagline">Turn your travels into income</p>
+            </div>
+
+          
+            <div class="footer-col">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="#">How to use</a></li>
+                    <li><a href="#">Terms and conditions</a></li>
+                    <li><a href="#">Transaction Policy</a></li>
+                </ul>
+            </div>
+
+           
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Admin</a></li>
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </div>
+
+           
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li>info@airgari.com</li>
+                    <li>+880 123 456 789</li>
+                    <li>Dhaka, Bangladesh</li>
+                </ul>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let valid = true;
+
+            const name = document.getElementById("name");
+            const email = document.getElementById("email");
+            const message = document.getElementById("message");
+
+            document.getElementById("nameError").textContent = "";
+            document.getElementById("emailError").textContent = "";
+            document.getElementById("messageError").textContent = "";
+
+            if (name.value.trim() === "") {
+                document.getElementById("nameError").textContent = "Name is required";
+                valid = false;
+            }
+
+            if (email.value.trim() === "") {
+                document.getElementById("emailError").textContent = "Email is required";
+                valid = false;
+            } else if (!email.value.includes("@")) {
+                document.getElementById("emailError").textContent = "Enter a valid email";
+                valid = false;
+            }
+
+            if (message.value.trim() === "") {
+                document.getElementById("messageError").textContent = "Message is required";
+                valid = false;
+            }
+
+            if (valid) {
+                alert("Message sent successfully!");
+                this.reset();
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>
